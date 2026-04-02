@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Фермерский магазин — Свежие продукты с любовью</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: чистый и природный стиль -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FEF9F0;
+            color: #2D3E2B;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Цветовая палитра: земляная зелень + сливочный */
+        :root {
+            --primary: #4A7C3F;
+            --primary-dark: #3A5E31;
+            --secondary: #E0B05E;
+            --cream: #FFF9EF;
+            --earth: #6B4E3A;
+            --light-gray: #F0EDE5;
+            --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0, 0, 0, 0.08);
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: #ffffffea;
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e2e0d4;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: -0.3px;
+        }
+        .logo span {
+            color: var(--secondary);
+            font-size: 1.9rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-weight: 500;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3a2a;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 4px;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            background: var(--light-gray);
+            padding: 8px 14px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .cart-icon i {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+        .cart-count {
+            background: var(--secondary);
+            color: #2D3E2B;
+            border-radius: 40px;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(120deg, #E9F5E1 0%, #FEF2E0 100%);
+            padding: 70px 0 80px;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            justify-content: space-between;
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #2C4B2A;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #4a5b40;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        .hero-img {
+            flex: 1;
+            text-align: center;
+        }
+        .hero-img img {
+            max-width: 100%;
+            border-radius: 32px;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* section general */
+        section {
+            padding: 70px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            font-weight: 600;
+            color: #2c3e2b;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: var(--secondary);
+            margin: 14px auto 0;
+            border-radius: 4px;
+        }
+
+        /* products grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #ece7dd;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: #dcd3c0;
+        }
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 20px 18px 22px;
+        }
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .product-desc {
+            font-size: 0.85rem;
+            color: #6c6b58;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+        .price {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        .add-to-cart {
+            background: #f5efe3;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #2c3e2b;
+        }
+        .add-to-cart i {
+            font-size: 1rem;
+            color: var(--primary);
+        }
+        .add-to-cart:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .add-to-cart:hover i {
+            color: white;
+        }
+
+        /* about */
+        .about {
+            background: var(--cream);
+        }
+        .about-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            align-items: center;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        .about-text p {
+            margin-bottom: 18px;
+            color: #4b5a3e;
+        }
+        .about-img {
+            flex: 1;
+            border-radius: 32px;
+            overflow: hidden;
+        }
+        .about-img img {
+            width: 100%;
+            display: block;
+            border-radius: 28px;
+        }
+
+        /* contact */
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+        }
+        .contact-info {
+            flex: 1;
+            background: white;
+            padding: 28px;
+            border-radius: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+        .contact-info i {
+            width: 36px;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+        .contact-info p {
+            margin: 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .contact-form {
+            flex: 1;
+            background: white;
+            padding: 28px;
+            border-radius: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd6c8;
+            border-radius: 50px;
+            font-family: inherit;
+            background: #fefcf7;
+        }
+        .form-group textarea {
+            border-radius: 24px;
+            resize: vertical;
+        }
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* footer */
+        footer {
+            background: #2C3E2B;
+            color: #E9E1CF;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .socials i {
+            font-size: 1.6rem;
+            margin: 0 12px;
+            color: #cfd8be;
+            transition: 0.2s;
+        }
+        .socials i:hover {
+            color: var(--secondary);
+        }
+
+        @media (max-width: 780px) {
+            .header-flex {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <span>🌾</span> Фермерский <span>Уголок</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Главная</a>
+            <a href="#products">Продукты</a>
+            <a href="#about">О нас</a>
+            <a href="#contact">Контакты</a>
+        </div>
+        <div class="cart-icon" id="cartIcon">
+            <i class="fas fa-shopping-basket"></i>
+            <span>Корзина</span>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>Свежесть <br>от местных фермеров</h1>
+                <p>Натуральные продукты без химии, выращенные с заботой о земле и вашем здоровье. Доставка по городу за 2 часа.</p>
+                <a href="#products" class="btn-primary">В магазин →</a>
+            </div>
+            <div class="hero-img">
+                <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=600&h=450&fit=crop" alt="Свежие овощи и фрукты с фермы" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Products section (динамическая генерация) -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">Наша фермерская лавка</h2>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+        <div class="container about-flex">
+            <div class="about-text">
+                <h3>🌱 Настоящая ферма с душой</h3>
+                <p>Мы — семья фермеров, которая уже 15 лет выращивает экологически чистые овощи, зелень и ухаживает за домашними животными в экологически чистом районе.</p>
+                <p>Каждое утро наши продукты отправляются прямиком к вам на стол. Без посредников, консервантов и ГМО. Мы заботимся о качестве, чтобы вы чувствовали настоящий вкус природы.</p>
+                <p>💚 Поддерживайте локальное фермерство — выбирайте нас!</p>
+            </div>
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&h=450&fit=crop" alt="Фермер с урожаем" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <div class="contact-flex">
+                <div class="contact-info">
+                    <h3 style="margin-bottom: 20px;">📍 Наши контакты</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Московская обл., дер. Зелёная, ул. Фермерская 12</p>
+                    <p><i class="fas fa-phone-alt"></i> +7 (495) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> hello@farmugolok.ru</p>
+                    <p><i class="fas fa-clock"></i> Ежедневно: 09:00 – 21:00</p>
+                    <div class="socials" style="margin-top: 25px;">
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-vk"></i>
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 18px;">📝 Задать вопрос</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Ваше имя" id="userName" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email" id="userEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="3" placeholder="Ваше сообщение..." id="userMsg"></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Отправить →</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <p>🍅 Фермерский магазин «Фермерский Уголок» — свежесть без компромиссов</p>
+        <p>© 2025 Все права защищены. С любовью к земле.</p>
+        <div class="socials">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-vk"></i>
+            <i class="fab fa-facebook"></i>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // ----- ТОВАРЫ (база данных фермерского магазина) -----
+    const products = [
+        {
+            id: 1,
+            name: "Сыр с благородной плесенью",
+            description: "Выдержанный сыр из козьего молока, мягкий вкус с ореховыми нотками.",
+            price: 490,
+            image: "https://images.unsplash.com/photo-1452195100486-9cc805987862?w=400&h=280&fit=crop",
+            unit: "200 г"
+        },
+        {
+            id: 2,
+            name: "Мёд липовый разнотравье",
+            description: "Свежий мёд с нашей пасеки, собран вручную, без нагрева.",
+            price: 360,
+            image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&h=280&fit=crop",
+            unit: "500 г"
+        },
+        {
+            id: 3,
+            name: "Овощной набор 'Щедрый урожай'",
+            description: "Помидоры, огурцы, перец, зелень — всё с грядки в день сбора.",
+            price: 320,
+            image: "https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=400&h=280&fit=crop",
+            unit: "1 набор"
+        },
+        {
+            id: 4,
+            name: "Молоко парное деревенское",
+            description: "От коров айрширской породы, высокая жирность 4.5%.",
+            price: 110,
+            image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&h=280&fit=crop",
+            unit: "1 л"
+        },
+        {
+            id: 5,
+            name: "Мраморная говядина",
+            description: "Нежнейшее мясо из натурального выпаса, охлаждённое.",
+            price: 690,
+            image: "https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?w=400&h=280&fit=crop",
+            unit: "400 г"
+        },
+        {
+            id: 6,
+            name: "Яйца деревенские (отборные)",
+            description: "Желток ярко-оранжевый, вкус настоящего куриного яйца.",
+            price: 145,
+            image: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&h=280&fit=crop",
+            unit: "10 шт"
+        }
+    ];
+
+    // --- Состояние корзины ---
+    let cartItemCount = 0;
+    const cartCountEl = document.getElementById('cartCount');
+
+    function updateCartUI() {
+        cartCountEl.innerText = cartItemCount;
+        // лёгкая анимация при добавлении
+        cartCountEl.style.transform = 'scale(1.2)';
+        setTimeout(() => { cartCountEl.style.transform = 'scale(1)'; }, 200);
+    }
+
+    function addToCart(productName, productPrice) {
+        cartItemCount++;
+        updateCartUI();
+        // красивое всплывающее уведомление
+        alert(`🍎 ${productName} добавлен в корзину!\nСумма заказа: ${(cartItemCount > 0 ? 'пока ' + cartItemCount + ' товар(ов)' : '')} \nОбщая стоимость корзины пока не рассчитывается, но фермеры рады вашему выбору! 🌿`);
+        // в реальном проекте тут добавляли бы объект, для демо просто счётчик
+    }
+
+    // --- Рендер карточек товаров ---
+    const productsGrid = document.getElementById('productsGrid');
+
+    function renderProducts() {
+        productsGrid.innerHTML = '';
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img class="product-img" src="${product.image}" alt="${product.name}" loading="lazy">
+                <div class="product-info">
+                    <div class="product-title">${product.name}</div>
+                    <div class="product-desc">${product.description} <br> <span style="font-size: 0.75rem;">${product.unit}</span></div>
+                    <div class="price-row">
+                        <span class="price">${product.price} ₽</span>
+                        <button class="add-to-cart" data-id="${product.id}" data-name="${product.name}" data-price="${product.price}">
+                            <i class="fas fa-cart-plus"></i> В корзину
+                        </button>
+                    </div>
+                </div>
+            `;
+            productsGrid.appendChild(card);
+        });
+
+        // добавляем слушатели для каждой кнопки "В корзину"
+        const btns = document.querySelectorAll('.add-to-cart');
+        btns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const name = btn.getAttribute('data-name');
+                const price = parseInt(btn.getAttribute('data-price'));
+                addToCart(name, price);
+            });
+        });
+    }
+
+    // --- Обработка контактной формы ---
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('userName').value.trim();
+            const email = document.getElementById('userEmail').value.trim();
+            const msg = document.getElementById('userMsg').value.trim();
+            if (!name || !email) {
+                alert('Пожалуйста, укажите имя и email для обратной связи 🌿');
+                return;
+            }
+            alert(`Спасибо, ${name}! Ваше сообщение передано фермерам. Мы ответим в ближайшее время на ${email}.`);
+            contactForm.reset();
+        });
+    }
+
+    // Инициализация страницы и сглаженная навигация
+    function initSmoothScroll() {
+        document.querySelectorAll('.nav-links a, .btn-primary[href="#products"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    const targetElem = document.getElementById(targetId);
+                    if (targetElem) {
+                        targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+        // Для кнопки "В магазин"
+        const shopBtn = document.querySelector('.btn-primary');
+        if(shopBtn && shopBtn.getAttribute('href') === '#products') {
+            shopBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+        // для cart icon добавим демо-информацию (не переход, а напоминание)
+        const cartIconDiv = document.getElementById('cartIcon');
+        cartIconDiv.addEventListener('click', () => {
+            if(cartItemCount === 0) {
+                alert('Ваша корзина пока пуста. Добавьте вкусные фермерские продукты! 🌻');
+            } else {
+                alert(`🍅 В вашей корзине ${cartItemCount} товар(ов). Оформить заказ можно по телефону +7 (495) 123-45-67 или в мессенджерах. Спасибо за поддержку фермеров!`);
+            }
+        });
+    }
+
+    // дополнительный эффект: меняем цвет иконки корзины при наведении
+    function addHoverCart() {
+        const cartWrap = document.getElementById('cartIcon');
+        if(cartWrap) {
+            cartWrap.style.cursor = 'pointer';
+        }
+    }
+
+    renderProducts();
+    initSmoothScroll();
+    addHoverCart();
+    updateCartUI();
+</script>
+</body>
+</html>
